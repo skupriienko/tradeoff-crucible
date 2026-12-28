@@ -1,9 +1,10 @@
-"""Core engines: TRIZ 39x39 Decoder, IFR Compiler, Metis Driver, Embodiment MVE, Atlas Linker."""
+"""Core engines: 39x39 Contradiction Matrix Resolver, IFR Compiler, Metis Driver, Embodiment MVE, Atlas Linker."""
 
 from __future__ import annotations
 
 from typing import Any
 
+from .matrix_data import CURATED_MATRIX_CELLS, ENGINEERING_39_PARAMETERS, INVENTIVE_40_PRINCIPLES
 from .models import (
     AtlasLinkReport,
     ContradictionResolution,
@@ -13,7 +14,6 @@ from .models import (
     MveSliceResult,
     SeparationAxis,
 )
-from .triz_data import CURATED_MATRIX_CELLS, TRIZ_39_PARAMETERS, TRIZ_40_PRINCIPLES
 
 
 def decode_contradiction(
@@ -22,10 +22,10 @@ def decode_contradiction(
     *,
     separation_axis: SeparationAxis = SeparationAxis.TIME,
 ) -> ContradictionResolution:
-    """Resolve an Altshuller 39x39 Technical Contradiction and Physical Separation strategy."""
-    if improving_param not in TRIZ_39_PARAMETERS:
+    """Resolve a 39x39 Engineering Technical Contradiction and Physical Separation strategy."""
+    if improving_param not in ENGINEERING_39_PARAMETERS:
         raise ValueError(f"improving_param must be 1..39 (got {improving_param}).")
-    if worsening_param not in TRIZ_39_PARAMETERS:
+    if worsening_param not in ENGINEERING_39_PARAMETERS:
         raise ValueError(f"worsening_param must be 1..39 (got {worsening_param}).")
     if improving_param == worsening_param:
         raise ValueError("improving_param and worsening_param must be distinct (1..39).")
@@ -43,7 +43,7 @@ def decode_contradiction(
                 seen.append(pid)
         cell = tuple(seen)
 
-    principles: list[InventivePrinciple] = [TRIZ_40_PRINCIPLES[pid] for pid in cell]
+    principles: list[InventivePrinciple] = [INVENTIVE_40_PRINCIPLES[pid] for pid in cell]
     axis_hints = {
         SeparationAxis.TIME: "Separate conflicting requirements across time phases (before, during, after).",
         SeparationAxis.SPACE: "Separate conflicting requirements across distinct spatial zones or layers.",
@@ -52,9 +52,9 @@ def decode_contradiction(
     }
     return ContradictionResolution(
         improving_param_id=improving_param,
-        improving_param_name=TRIZ_39_PARAMETERS[improving_param],
+        improving_param_name=ENGINEERING_39_PARAMETERS[improving_param],
         worsening_param_id=worsening_param,
-        worsening_param_name=TRIZ_39_PARAMETERS[worsening_param],
+        worsening_param_name=ENGINEERING_39_PARAMETERS[worsening_param],
         principles=principles,
         separation_axis=separation_axis,
         separation_hint=axis_hints[separation_axis],
@@ -85,7 +85,7 @@ def run_metis_protocol(
     improving_param: int = 9,
     worsening_param: int = 27,
 ) -> MetisProtocolResult:
-    """Execute the 5-stage Metis BWI Manifesto protocol."""
+    """Execute the 5-stage Metis structured contradiction resolution protocol."""
     res = decode_contradiction(improving_param, worsening_param)
     ifr = compile_ifr(system=problem, desired_benefit="core outcome with zero overhead", cost_units=1.0)
     stages = [

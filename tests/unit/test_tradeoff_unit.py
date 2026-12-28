@@ -1,12 +1,12 @@
-"""Unit tests for TRIZ 39x39, IFR, Metis, Embodiment MVE, and Atlas Linker."""
+"""Unit tests for 39x39 Contradiction Matrix, IFR, Metis, Embodiment MVE, and Atlas Linker."""
 
 from __future__ import annotations
 
 import pytest
 
-from triz_crucible import (
-    TRIZ_39_PARAMETERS,
-    TRIZ_40_PRINCIPLES,
+from tradeoff_crucible import (
+    ENGINEERING_39_PARAMETERS,
+    INVENTIVE_40_PRINCIPLES,
     SeparationAxis,
     compile_ifr,
     decode_contradiction,
@@ -16,9 +16,9 @@ from triz_crucible import (
 )
 
 
-def test_triz_catalog_completeness_and_decode() -> None:
-    assert len(TRIZ_39_PARAMETERS) == 39
-    assert len(TRIZ_40_PRINCIPLES) == 40
+def test_matrix_catalog_completeness_and_decode() -> None:
+    assert len(ENGINEERING_39_PARAMETERS) == 39
+    assert len(INVENTIVE_40_PRINCIPLES) == 40
 
     res = decode_contradiction(9, 27, separation_axis=SeparationAxis.SPACE)
     assert [p.id for p in res.principles] == [11, 35, 27, 28]

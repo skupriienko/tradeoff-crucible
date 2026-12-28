@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from triz_crucible.cli import main as cli_main
-from triz_crucible.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from tradeoff_crucible.cli import main as cli_main
+from tradeoff_crucible.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_end_to_end(tmp_path: Path, capsys: object) -> None:
@@ -41,13 +41,16 @@ def test_mcp_stdio_protocol_and_all_tools() -> None:
             "jsonrpc": "2.0",
             "id": 3,
             "method": "tools/call",
-            "params": {"name": "triz_decode_contradiction", "arguments": {"improving_param": 9, "worsening_param": 27}},
+            "params": {
+                "name": "tradeoff_decode_contradiction",
+                "arguments": {"improving_param": 9, "worsening_param": 27},
+            },
         },
         {
             "jsonrpc": "2.0",
             "id": 4,
             "method": "tools/call",
-            "params": {"name": "triz_compile_ifr", "arguments": {"system": "CI", "desired_benefit": "instant"}},
+            "params": {"name": "tradeoff_compile_ifr", "arguments": {"system": "CI", "desired_benefit": "instant"}},
         },
         {
             "jsonrpc": "2.0",

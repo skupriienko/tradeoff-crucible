@@ -3,9 +3,9 @@ requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "triz-crucible"
+name = "tradeoff-crucible"
 version = "1.0.2"
-description = "Break engineering deadlocks where improving one metric degrades another: Altshuller 39x39 TRIZ contradiction resolver, Ideal Final Result (IFR) ideality scorer, 5-stage Metis protocol, MVE slicer, and Atlas traceability gate."
+description = "Break engineering deadlocks where improving one metric degrades another: 39x39 engineering contradiction matrix resolver, Ideal Final Result (IFR) ideality scorer, 5-stage Metis protocol, MVE slicer, and Atlas traceability gate."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -14,13 +14,13 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 keywords = [
-  "triz",
-  "altshuller",
   "contradiction-matrix",
+  "tradeoff-synthesis",
+  "engineering-tradeoffs",
   "ifr",
   "metis",
-  "bwi",
   "mve",
+  "decision-support",
   "mcp"
 ]
 classifiers = [
@@ -47,25 +47,26 @@ dev = [
 ]
 
 [project.scripts]
-triz-crucible = "triz_crucible.cli:main"
-triz-crucible-mcp = "triz_crucible.mcp_server:main"
+tradeoff-crucible = "tradeoff_crucible.cli:main"
+tradeoff-crucible-mcp = "tradeoff_crucible.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/triz-crucible"
-Repository = "https://github.com/skupriienko/triz-crucible.git"
-Interactive_Lab = "https://skupriienko.github.io/triz-crucible/"
-Issues = "https://github.com/skupriienko/triz-crucible/issues"
+Homepage = "https://github.com/skupriienko/tradeoff-crucible"
+Repository = "https://github.com/skupriienko/tradeoff-crucible.git"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
+Issues = "https://github.com/skupriienko/tradeoff-crucible/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-triz_crucible = ["py.typed"]
+tradeoff_crucible = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
 addopts = "-v --strict-markers"
 testpaths = ["tests"]
+pythonpath = ["src", "."]
 
 [tool.ruff]
 line-length = 120

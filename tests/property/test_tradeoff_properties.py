@@ -1,8 +1,8 @@
-"""Property-based tests for 39x39 TRIZ coverage, MVE budget invariant, and IFR positivity."""
+"""Property-based tests for 39x39 contradiction matrix coverage, MVE budget invariant, and IFR positivity."""
 
 from __future__ import annotations
 
-from triz_crucible import compile_ifr, decode_contradiction, reduce_to_mve
+from tradeoff_crucible import compile_ifr, decode_contradiction, reduce_to_mve
 
 
 def test_property_all_distinct_39x39_pairs_resolve_to_valid_principles() -> None:

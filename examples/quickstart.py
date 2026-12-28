@@ -1,6 +1,6 @@
-"""Quickstart example for triz-crucible."""
+"""Quickstart example for tradeoff-crucible."""
 
-from triz_crucible import (
+from tradeoff_crucible import (
     SeparationAxis,
     compile_ifr,
     decode_contradiction,
@@ -19,4 +19,4 @@ assert "core" in mve.selected_features  # noqa: S101
 
 atlas = verify_atlas_links([1, 2], ["mod_a"], {"mod_a": [1, 2]})
 assert atlas.traceable is True  # noqa: S101
-print("triz-crucible quickstart OK:", res.principles[0].name)
+print("tradeoff-crucible quickstart OK:", res.principles[0].name)

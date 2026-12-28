@@ -1,8 +1,8 @@
-# triz-crucible
+# tradeoff-crucible
 
-[![CI](https://github.com/skupriienko/triz-crucible/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/triz-crucible/actions/workflows/ci.yml) ![Version v1.0.1](https://img.shields.io/badge/version-v1.0.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
+[![CI](https://github.com/skupriienko/tradeoff-crucible/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/tradeoff-crucible/actions/workflows/ci.yml) ![Version v1.0.2](https://img.shields.io/badge/version-v1.0.2-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
-Break engineering deadlocks where improving one metric degrades another: Altshuller 39x39 TRIZ contradiction resolver, Ideal Final Result (IFR) ideality scorer, 5-stage Metis protocol, MVE slicer, and Atlas traceability gate.
+Break engineering deadlocks where improving one metric degrades another: 39x39 engineering contradiction matrix resolver, Ideal Final Result (IFR) ideality scorer, 5-stage Metis protocol, MVE slicer, and Atlas traceability gate.
 
 ## Installation
 
@@ -16,13 +16,13 @@ Run the verified quickstart script:
 
 ```bash
 python examples/quickstart.py
-triz-crucible --help
+tradeoff-crucible --help
 ```
 
 ```python
-"""Quickstart example for triz-crucible."""
+"""Quickstart example for tradeoff-crucible."""
 
-from triz_crucible import (
+from tradeoff_crucible import (
     SeparationAxis,
     compile_ifr,
     decode_contradiction,
@@ -41,7 +41,7 @@ assert "core" in mve.selected_features
 
 atlas = verify_atlas_links([1, 2], ["mod_a"], {"mod_a": [1, 2]})
 assert atlas.traceable is True
-print("triz-crucible quickstart OK:", res.principles[0].name)
+print("tradeoff-crucible quickstart OK:", res.principles[0].name)
 ```
 
 ## Technical Architecture & Specialist Reference
@@ -55,13 +55,13 @@ See [docs/spec.md](docs/spec.md) for the full specification.
 | `cli.py` & `mcp_server.py` | CLI (`decode`, `ifr`, `metis`, `mve`, `atlas`, `selftest`, `version`) and MCP server. |
 
 - **CLI subcommands:** `decode`, `ifr`, `metis`, `mve`, `atlas`, `selftest`, `version`
-- **MCP server:** `triz-crucible-mcp` (stdio JSON-RPC 2.0)
+- **MCP server:** `tradeoff-crucible-mcp` (stdio JSON-RPC 2.0)
 
 ## When NOT to Use
 
 - You need CAD/FEA physics simulation or patent-database semantic search.
 - Your trade-off is purely a continuous linear program (use SciPy/OR-Tools).
-- You want generative LLM brainstorming without structured Altshuller matrix lookup.
+- You want generative LLM brainstorming without structured contradiction matrix lookup.
 
 ## Maintainer
 

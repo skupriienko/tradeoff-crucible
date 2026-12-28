@@ -30,7 +30,7 @@ jobs:
       - name: Lint and type check
         run: |
           ruff check src tests
-          mypy src/triz_crucible
+          mypy src/tradeoff_crucible
 
       - name: Run tests
         run: pytest -q

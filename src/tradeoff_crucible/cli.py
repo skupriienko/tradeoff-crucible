@@ -1,4 +1,4 @@
-"""CLI entrypoint for triz-crucible."""
+"""CLI entrypoint for tradeoff-crucible."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def _run_selftest() -> dict[str, Any]:
     return {
         "ok": all_ok,
         "checks": {
-            "triz_39x39": len(dec.principles) == 4,
+            "matrix_39x39": len(dec.principles) == 4,
             "ifr_compiler": ifr.ideality_score > 0,
             "metis_protocol": len(met.stages) == 5,
             "embodiment_mve": mve.selected_features == ["core"],
@@ -44,10 +44,10 @@ def _run_selftest() -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run the TRIZ Contradiction & Metis Crucible CLI."""
+    """Run the Contradiction Matrix & Metis Tradeoff Crucible CLI."""
     parser = argparse.ArgumentParser(
-        prog="triz-crucible",
-        description="TRIZ 39x39 Contradiction Decoder, IFR, Metis Protocol, MVE & Atlas Linker",
+        prog="tradeoff-crucible",
+        description="39x39 Engineering Contradiction Matrix Resolver, IFR, Metis Protocol, MVE & Atlas Linker",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -62,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ifr.add_argument("--benefit", required=True, type=str)
     p_ifr.add_argument("--json", action="store_true")
 
-    p_met = sub.add_parser("metis", help="Run the 5-stage Metis BWI protocol")
+    p_met = sub.add_parser("metis", help="Run the 5-stage Metis synthesis protocol")
     p_met.add_argument("--problem", required=True, type=str)
     p_met.add_argument("--json", action="store_true")
 
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(st, indent=2))
         return 0 if st["ok"] else 1
     if args.command == "version":
-        payload = {"name": "triz-crucible", "version": VERSION, "license": "Apache-2.0"}
+        payload = {"name": "tradeoff-crucible", "version": VERSION, "license": "Apache-2.0"}
         print(json.dumps(payload, indent=2))
         return 0
     return 1

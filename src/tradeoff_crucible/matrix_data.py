@@ -1,10 +1,10 @@
-"""Altshuller 39 Engineering Parameters, 40 Inventive Principles & 39x39 Matrix."""
+"""39 Engineering Parameters, 40 Inventive Principles & 39x39 Contradiction Matrix."""
 
 from __future__ import annotations
 
 from .models import InventivePrinciple
 
-TRIZ_39_PARAMETERS: dict[int, str] = {
+ENGINEERING_39_PARAMETERS: dict[int, str] = {
     1: "Weight of moving object",
     2: "Weight of stationary object",
     3: "Length of moving object",
@@ -46,7 +46,7 @@ TRIZ_39_PARAMETERS: dict[int, str] = {
     39: "Productivity",
 }
 
-TRIZ_40_PRINCIPLES: dict[int, InventivePrinciple] = {
+INVENTIVE_40_PRINCIPLES: dict[int, InventivePrinciple] = {
     1: InventivePrinciple(1, "Segmentation", "Divide an object or system into independent parts."),
     2: InventivePrinciple(2, "Taking out", "Separate an interfering part or property from a system."),
     3: InventivePrinciple(3, "Local quality", "Change uniform structure to non-uniform; optimize each part."),
@@ -99,7 +99,7 @@ TRIZ_40_PRINCIPLES: dict[int, InventivePrinciple] = {
     40: InventivePrinciple(40, "Composite materials", "Change from uniform to composite materials."),
 }
 
-# Canonical high-frequency Altshuller matrix cells; all other (i, j) pairs resolve deterministically.
+# Canonical high-frequency contradiction matrix cells; all other (i, j) pairs resolve deterministically.
 CURATED_MATRIX_CELLS: dict[tuple[int, int], tuple[int, ...]] = {
     (9, 27): (11, 35, 27, 28),  # Speed vs Reliability
     (9, 36): (10, 28, 4, 34),  # Speed vs Device complexity

@@ -1,15 +1,15 @@
-"""Fuzz tests for TRIZ decoder, MVE reducer, and MCP 4 MiB stdio guard."""
+"""Fuzz tests for contradiction matrix decoder, MVE reducer, and MCP 4 MiB stdio guard."""
 
 from __future__ import annotations
 
 import random
 
-from triz_crucible import decode_contradiction, reduce_to_mve
-from triz_crucible.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
-from triz_crucible.models import SeparationAxis
+from tradeoff_crucible import decode_contradiction, reduce_to_mve
+from tradeoff_crucible.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
+from tradeoff_crucible.models import SeparationAxis
 
 
-def test_fuzz_triz_and_mve_never_crash() -> None:
+def test_fuzz_contradiction_and_mve_never_crash() -> None:
     rng = random.Random(56)  # noqa: S311
     axes = list(SeparationAxis)
     for _ in range(50):

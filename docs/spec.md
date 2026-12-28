@@ -1,12 +1,12 @@
-# triz-crucible Technical Specification
+# tradeoff-crucible Technical Specification
 
-**Version:** `1.0.1`  
+**Version:** `1.0.2`  
 **License:** `Apache-2.0`  
-**Package:** `triz_crucible`
+**Package:** `tradeoff_crucible`
 
 ## 1. Problem & Scope
 
-Break engineering deadlocks where improving one metric degrades another: Altshuller 39x39 TRIZ contradiction resolver, Ideal Final Result (IFR) ideality scorer, 5-stage Metis protocol, MVE slicer, and Atlas traceability gate.
+Break engineering deadlocks where improving one metric degrades another: 39x39 engineering contradiction matrix resolver, Ideal Final Result (IFR) ideality scorer, 5-stage Metis protocol, MVE slicer, and Atlas traceability gate.
 
 ## 2. Module Architecture
 
@@ -16,8 +16,8 @@ Break engineering deadlocks where improving one metric degrades another: Altshul
 
 ## 3. CLI & MCP Interface
 
-- **CLI binary:** `triz-crucible` (subcommands: `decode`, `ifr`, `metis`, `mve`, `atlas`, `selftest`, `version`)
-- **MCP server:** `triz-crucible-mcp` (stdio JSON-RPC 2.0, protocol `2026-07-28`)
+- **CLI binary:** `tradeoff-crucible` (subcommands: `decode`, `ifr`, `metis`, `mve`, `atlas`, `selftest`, `version`)
+- **MCP server:** `tradeoff-crucible-mcp` (stdio JSON-RPC 2.0, protocol `2026-07-28`)
 
 ## 4. Invariants
 

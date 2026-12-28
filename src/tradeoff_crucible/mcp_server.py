@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for triz-crucible."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for tradeoff-crucible."""
 
 from __future__ import annotations
 
@@ -11,13 +11,13 @@ from .models import SeparationAxis
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB stdio frame guard
-SERVER_NAME = "triz-crucible"
+SERVER_NAME = "tradeoff-crucible"
 SERVER_VERSION = "1.0.2"
 
 _TOOLS: list[dict[str, Any]] = [
     {
-        "name": "triz_decode_contradiction",
-        "description": "Resolve a 39x39 Altshuller Technical Contradiction and Physical Separation axis.",
+        "name": "tradeoff_decode_contradiction",
+        "description": "Resolve a 39x39 Engineering Technical Contradiction and Physical Separation axis.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -29,7 +29,7 @@ _TOOLS: list[dict[str, Any]] = [
         },
     },
     {
-        "name": "triz_compile_ifr",
+        "name": "tradeoff_compile_ifr",
         "description": "Compile an Ideal Final Result (IFR) statement and Ideality score.",
         "inputSchema": {
             "type": "object",
@@ -44,7 +44,7 @@ _TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "metis_drive_protocol",
-        "description": "Execute the 5-stage Metis BWI invention protocol.",
+        "description": "Execute the 5-stage Metis structured contradiction resolution protocol.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -69,7 +69,7 @@ _TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "atlas_link_principles",
-        "description": "Verify TRIZ principle-to-module traceability.",
+        "description": "Verify inventive principle-to-module traceability.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -99,7 +99,7 @@ def _tool_text_result(payload: Any, *, is_error: bool = False) -> dict[str, Any]
 
 
 def _dispatch_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
-    if name == "triz_decode_contradiction":
+    if name == "tradeoff_decode_contradiction":
         try:
             axis = SeparationAxis(str(arguments.get("separation_axis", "TIME")))
             res = decode_contradiction(
@@ -111,7 +111,7 @@ def _dispatch_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             return _tool_text_result({"error": str(exc)}, is_error=True)
         return _tool_text_result(res.to_dict())
 
-    if name == "triz_compile_ifr":
+    if name == "tradeoff_compile_ifr":
         try:
             ifr = compile_ifr(
                 str(arguments["system"]),
@@ -249,7 +249,7 @@ def serve_stdio(stdin: BinaryIO | None = None, stdout: BinaryIO | None = None) -
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entrypoint for triz-crucible-mcp."""
+    """Entrypoint for tradeoff-crucible-mcp."""
     _ = argv
     return serve_stdio()
 

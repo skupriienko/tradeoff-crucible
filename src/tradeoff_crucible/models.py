@@ -1,4 +1,4 @@
-"""Data models for TRIZ 39x39, IFR, Metis Protocol, Embodiment MVE, and Atlas Linker."""
+"""Data models for 39x39 Contradiction Matrix, IFR, Metis Protocol, Embodiment MVE, and Atlas Linker."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any
 
 
 class SeparationAxis(StrEnum):
-    """TRIZ Physical Contradiction separation axes."""
+    """Physical Contradiction separation axes."""
 
     TIME = "TIME"
     SPACE = "SPACE"
@@ -19,7 +19,7 @@ class SeparationAxis(StrEnum):
 
 @dataclass(slots=True)
 class InventivePrinciple:
-    """One of Altshuller's 40 TRIZ Inventive Principles."""
+    """One of the 40 engineering Inventive Principles."""
 
     id: int
     name: str
@@ -31,7 +31,7 @@ class InventivePrinciple:
 
 @dataclass(slots=True)
 class ContradictionResolution:
-    """Resolved TRIZ Technical & Physical Contradiction output."""
+    """Resolved Technical & Physical Contradiction output."""
 
     improving_param_id: int
     improving_param_name: str
@@ -67,7 +67,7 @@ class IfrResult:
 
 @dataclass(slots=True)
 class MetisProtocolResult:
-    """5-stage Metis BWI protocol execution output."""
+    """5-stage Metis synthesis protocol execution output."""
 
     problem: str
     stages: list[dict[str, str]]
