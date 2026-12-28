@@ -5,9 +5,9 @@
 
 `tradeoff-crucible` is a deterministic, zero-runtime-dependency local verification engine with CLI and stdio MCP interfaces.
 
-## The Problem: Engineering Metric Deadlocks
+## The Problem
 
-Break engineering deadlocks where improving one metric degrades another: 39x39 engineering contradiction matrix resolver, Ideal Final Result (IFR) ideality scorer, 5-stage Metis protocol, MVE slicer, and Atlas traceability gate.
+Engineering teams hit deadlocks whenever improving one metric (such as latency, throughput, or safety) degrades another (such as memory, cost, or simplicity). `tradeoff-crucible` breaks those deadlocks deterministically using a **39×39 engineering contradiction matrix**, an **Ideal Final Result (IFR)** ideality scorer, a **5-stage Metis protocol**, an **MVE slicer**, and an **Atlas traceability gate**—with zero runtime dependencies.
 
 ## Installation
 
@@ -64,14 +64,16 @@ See [docs/spec.md](docs/spec.md) for the full specification.
 
 ## Competitive Comparison Matrix
 
+| Capability | `tradeoff-crucible` | `pymcdm` | `scikit-criteria` | 1000minds | Expert Choice |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 39×39 contradiction matrix resolver | Built-in (`matrix_data.py`) | No | No | No | No |
+| IFR ideality scorer & Metis protocol | Built-in (`engine.py`) | No | No | No | No |
+| MVE budget slicer & Atlas gate | Built-in | No | No | Prioritization | Resource alloc |
+| TOPSIS / PROMETHEE / AHP | No (matrix/IFR) | Built-in | TOPSIS/MOORA | PAPRIKA | AHP |
+| Runtime dependencies | `0` (pure stdlib) | NumPy / SciPy | NumPy / Pandas | Web SaaS | Commercial web |
+| Stdio MCP server | Built-in (`tradeoff-crucible-mcp`) | None | None | None | None |
 
-| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `tradeoff-crucible` |
-| :--- | :--- | :--- | :--- |
-| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
-| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
-| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
-| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
-| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for full profiles and verified citations.
 
 
 ## When NOT to Use

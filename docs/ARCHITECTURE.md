@@ -1,90 +1,112 @@
-# `tradeoff-crucible` Architecture
+# tradeoff-crucible — Architecture
 
-## Overview
+## 1. Architectural Overview
 
-`tradeoff-crucible` is a deterministic, local-first engineering tool designed to run offline with zero mandatory runtime dependencies. It separates its public CLI / Python SDK / stdio MCP interface from pure evaluation logic so outputs remain reproducible in CI/CD pipelines, interactive agent harnesses, and air-gapped environments.
+`tradeoff-crucible` (`v1.0.2`) is a zero-runtime-dependency, deterministic engineering trade-off and contradiction-resolution toolkit built solely on Python 3.11+ standard library modules (`dependencies = []`). It combines a **39×39 engineering contradiction matrix** (`src/tradeoff_crucible/matrix_data.py`), an **Ideal Final Result (IFR)** ideality scorer, a **5-stage Metis protocol**, a **Minimum Viable Experiment (MVE)** budget slicer, and an **Atlas traceability gate** behind a typed Python API, CLI (`tradeoff-crucible`), and stdio JSON-RPC 2.0 MCP server (`tradeoff-crucible-mcp`).
 
-## System Context & Dual-Plane Pipeline
+## 2. Processing Pipeline Diagram
 
 ```text
-  Caller (CLI | Python SDK | Stdio MCP JSON-RPC 2.0)
-                          |
-                          v
-  +--------------------------------------------------+
-  |               Input Validation Layer              |
-  |  (schema checks, bounds, safe path confinement)   |
-  +-------------------------+------------------------+
-                            |
-                            v
-  +--------------------------------------------------+
-  |              Deterministic Core Engine            |
-  |   (pure functions, repeatable scoring / gating)   |
-  +-------------------------+------------------------+
-                            |
-            +---------------+---------------+
-            v                               v
-   [Structured JSON / Exit Code]   [Human Markdown Report]
++-----------------------------------------------------------------------------+
+|                    tradeoff-crucible (Python 3.11+ stdlib)                  |
+|                                                                             |
+|  Improving Param (1..39) & Worsening Param (1..39) + SeparationAxis         |
+|  |  IFR Benefit/Cost/Harm  |  Feature Backlog  |  Atlas Traceability Map    |
+|                                     |                                       |
+|                                     v                                       |
+|  [matrix_data.py]   39x39 Contradiction Matrix Lookup Data                  |
+|  [models.py]        Typed Dataclasses & Enums                               |
+|                     (SeparationAxis, InventivePrinciple,                    |
+|                      ContradictionResolution, IfrResult,                    |
+|                      MetisProtocolResult, MveSliceResult, AtlasLinkReport)  |
+|                                     |                                       |
+|         +---------------------------+---------------------------+           |
+|         v                           v                           v           |
+|  [engine.py]                 [engine.py]                 [engine.py]        |
+|  decode_contradiction()      compile_ifr()               reduce_to_mve()    |
+|  -> inventive principles     -> ideality_score           verify_atlas_links |
+|  run_metis_protocol()        (benefit / (cost + harm))   -> traceable: bool |
+|         |                           |                           |           |
+|         +---------------------------+---------------------------+           |
+|                                     v                                       |
+|  [cli.py]  decode | ifr | metis | mve | atlas |          [mcp_server.py]    |
+|            selftest | version                             stdio JSON-RPC    |
++-----------------------------------------------------------------------------+
 ```
 
-## Module Responsibilities
+## 3. Source Module Map (`src/tradeoff_crucible/`)
 
-| Layer | Responsibility | Invariant |
+| Module | Primary Responsibility | Key Contracts / Guarantees |
 | :--- | :--- | :--- |
-| CLI Entrypoint | Argument parsing, exit codes, `--json` output | Deterministic exit `0` (pass) / non-zero (fail) |
-| Python Public API | Typed immutable inputs & structured result objects | Pure functions with no hidden network calls |
-| Core Engine | Domain-specific analysis, gating, or scoring | Reproducible results for identical inputs |
-| MCP Server (where enabled) | Bounded stdio JSON-RPC 2.0 tool exposure | `shell=False`, no ambient remote egress |
+| `__init__.py` | Public SDK exports | Typed (`py.typed`), clean public API |
+| `models.py` | Typed dataclasses & `SeparationAxis` enum | JSON-serializable structured outputs |
+| `matrix_data.py` | Embedded 39×39 contradiction matrix data | Offline lookup; zero external DB |
+| `engine.py` | `decode_contradiction`, `compile_ifr`, `run_metis_protocol`, `reduce_to_mve`, `verify_atlas_links` | Pure deterministic functions |
+| `cli.py` | CLI entrypoint (`tradeoff-crucible`) | `decode`, `ifr`, `metis`, `mve`, `atlas`, `selftest`, `version` |
+| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`tradeoff-crucible-mcp`) | Bounded stdio framing; no stdout log leakage |
 
-## Design Invariants
+## 4. Core Capabilities
 
-1. **Zero-Egress Default:** All checks run locally without uploading user payloads to external SaaS APIs.
-2. **Fail-Closed Validation:** Malformed or incomplete inputs emit explicit diagnostic messages and non-zero exit codes rather than silent passes.
-3. **Deterministic Serialization:** JSON outputs are stable and diff-friendly for automated regression suites.
-4. **Minimal Dependency Surface:** Relying on the standard library eliminates transitive supply-chain churn and keeps cold-start latency negligible.
-5. **Clear Scope Boundaries:** Non-goals and alternatives are documented explicitly in `README.md` under `When NOT to Use`.
+1. **39×39 Contradiction Matrix (`decode_contradiction`)**: Maps `(improving_param, worsening_param)` pairs plus a `SeparationAxis` (e.g., `SeparationAxis.TIME`) to ranked `InventivePrinciple` recommendations.
+2. **Ideal Final Result Scorer (`compile_ifr`)**: Evaluates `ideality_score` from benefit units, cost units, and harm count to quantify architectural simplification.
+3. **5-Stage Metis Protocol (`run_metis_protocol`)**: Structures trade-off exploration through disciplined iterative steps.
+4. **MVE Slicer (`reduce_to_mve`)**: Selects the highest-value feature subset fitting within an explicit `effort_budget`.
+5. **Atlas Traceability Gate (`verify_atlas_links`)**: Verifies every declared requirement ID maps to at least one implementing module (`traceable: bool`).
 
-## Data Flow & Error Handling
+## 5. Core Design Invariants
 
-1. **Ingest:** Accept structured CLI flags, file paths, or JSON payloads from caller or MCP client.
-2. **Validate:** Reject invalid types, out-of-range thresholds, or unsafe paths before running domain logic.
-3. **Evaluate:** Execute deterministic rules/heuristics and record per-check pass/fail evidence.
-4. **Emit:** Return structured JSON for automation or concise Markdown/text for human review.
+1. **Zero Runtime Dependencies**: `pyproject.toml` declares `dependencies = []` — runs on Python 3.11+ stdlib alone.
+2. **Strict Typing & Security Linting**: Configured with `mypy --strict` and `ruff` (`E`, `F`, `W`, `I`, `UP`, `B`, `SIM`, `S`).
+3. **Deterministic Outputs**: Identical matrix indices, IFR inputs, and budgets always produce identical results.
+4. **Offline Privacy**: Proprietary product roadmaps and engineering trade-offs never leave the local machine.
 
-## AIAG-VDA Style FMEA Table
+## 6. AIAG-VDA FMEA (Failure Mode and Effects Analysis)
 
-| Failure Mode | Potential Effect | Severity | Cause | Occurrence | Detection | Mitigation |
-| :--- | :--- | :---: | :--- | :---: | :--- | :--- |
-| Malformed input payload | Runtime crash or ambiguous result | 6 | Unvalidated user/agent JSON | 4 | Input schema guard | Fail closed with actionable error message |
-| Nondeterministic output | Flaky CI/CD gates | 7 | Unsorted sets or clock/random drift | 3 | Snapshot/repeatability tests | Sort keys/outputs; avoid hidden randomness |
-| Over-scoped automation | Unwanted side effects on repo | 8 | Missing dry-run / read-only boundary | 2 | Automated test suite | Keep core pure and side-effect free |
-| Silent false negative | Defect escapes pre-flight gate | 8 | Weak threshold or skipped rule | 3 | Negative-case unit tests | Assert explicit failure cases in tests |
-| External dependency outage | Tool unusable offline | 5 | Network-bound library calls | 2 | Offline execution check | Zero runtime network dependencies |
+| ID | Failure Mode | Potential Effect | S | O | D | RPN | Mitigation & Control |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| F1 | Out-of-range parameter ID (`<1` or `>39`) | Invalid matrix lookup | 5 | 2 | 1 | 10 | Explicit bounds validation in `decode_contradiction` |
+| F2 | Zero cost + zero harm in `compile_ifr` | Division by zero | 6 | 2 | 1 | 12 | Safe denominator handling in `engine.py` |
+| F3 | Negative effort or budget in `reduce_to_mve` | Invalid slice selection | 5 | 2 | 1 | 10 | Input validation before knapsack/greedy slicing |
+| F4 | Unmapped requirement ID in Atlas | Silent traceability gap | 7 | 3 | 1 | 21 | `verify_atlas_links` returns `traceable=False` |
+| F5 | Continuous LP problem forced into MVE | Suboptimal fractional allocation | 4 | 3 | 2 | 24 | Explicit non-goal recommending SciPy/OR-Tools |
+| F6 | CAD/FEA physics problem expected | Out-of-scope qualitative output | 5 | 2 | 2 | 20 | Explicit non-goal under `When NOT to Use` |
 
-## Verification & Quality Gates
+## 7. CLI & MCP Integration Surface
 
-- Unit and integration tests executed locally via `pytest`.
-- Static linting and formatting checks via `ruff check .` / `ruff format --check .`.
-- Strict documentation and contract checks verified via CI drift gates.
-- End-to-end CLI smoke test confirming deterministic exit codes and clean JSON output.
+- **Matrix Lookup**: `tradeoff-crucible decode` resolves `(improving, worsening)` parameter pairs.
+- **Ideality Scoring**: `tradeoff-crucible ifr` computes IFR `ideality_score`.
+- **Metis / MVE / Atlas**: `metis`, `mve`, and `atlas` subcommands run structured trade-off protocols and traceability gates.
+- **Health Check**: `tradeoff-crucible selftest` validates installation integrity.
+- **Agent Integration**: Configure `tradeoff-crucible-mcp` in stdio MCP clients for structured engineering trade-off resolution.
 
-## Operational Notes
+## 8. Verification & Quality Gates
 
-- Intended for local developer workstations, CI/CD runners, and stdio MCP agent clients.
-- Requires no background daemon, external database, or cloud account to execute core workflows.
-- When scaling to multi-tenant distributed telemetry or live production traffic switching, pair `tradeoff-crucible` with dedicated infrastructure services rather than stretching a local-first gate.
+- **Test Suite**: `pytest -v --strict-markers`
+- **Lint & Security**: `ruff check` (`E`, `F`, `W`, `I`, `UP`, `B`, `SIM`, `S`)
+- **Strict Typing**: `mypy --strict`
+- **Runnable Example**: `python examples/quickstart.py`
+- **Related Docs**: `docs/spec.md`, `docs/COMPETITIVE_RESEARCH.md`
 
-## Security & Threat Model
+## 9. Scope Boundaries
 
-- **Path Confinement:** File inputs are validated against explicit caller-supplied paths without shell interpolation.
-- **No Ambient Network Calls:** Core evaluation executes offline with zero outbound telemetry or hidden API requests.
-- **Bounded Resource Usage:** Deterministic single-pass algorithms prevent unbounded memory or CPU spikes.
-- **Safe Subprocess Handling:** Where optional workers exist, invocations use `shell=False` and structured JSON-over-stdio.
+`tradeoff-crucible` does **not** perform CAD/FEA physics simulation, patent-database semantic search, continuous linear programming (use SciPy/OR-Tools), or open-ended generative LLM brainstorming.
 
-## Compatibility & Runtime Matrix
+## 10. Glossary
 
-| Environment | Support | Notes |
-| :--- | :--- | :--- |
-| Python 3.10+ / 3.11+ | Primary | Standard library only for core execution |
-| Linux / macOS / Windows | Supported | Pure Python CLI and stdio MCP protocol |
-| CI/CD (GitHub Actions / GitLab) | Supported | Deterministic exit codes and `--json` output |
-| Air-gapped / Offline | Supported | Zero runtime network dependencies |
+- **Contradiction Matrix**: Classical 39×39 matrix mapping conflicting engineering parameters to inventive principles.
+- **IFR (Ideal Final Result)**: Ratio balancing delivered benefit against cost and harm.
+- **MVE (Minimum Viable Experiment)**: Smallest effort-bounded slice maximizing validated value.
+- **Separation Axis**: Dimension (e.g., `TIME`, `SPACE`) along which conflicting constraints can be decoupled.
+
+*Verified for `tradeoff-crucible` `v1.0.2` (`Apache-2.0`).*
+
+## 11. Operational Notes
+
+- Run `python examples/quickstart.py` to verify `decode_contradiction`, `compile_ifr`, `reduce_to_mve`, and `verify_atlas_links`.
+- Use `tradeoff-crucible --help` for full CLI subcommand arguments and JSON output modes.
+- Parameter indices in `matrix_data.py` span `1..39`; supply valid `SeparationAxis` values such as `SeparationAxis.TIME`.
+
+## 12. Related Specifications
+
+- Technical specification: `docs/spec.md`
+- Competitive comparison: `docs/COMPETITIVE_RESEARCH.md`
